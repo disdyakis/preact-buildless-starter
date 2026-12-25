@@ -11,7 +11,7 @@ starter for a buildless preact project with the following features:
 
 ## getting started
 
-the easiest way to start development is just any basic server setup, such as running `python -m http.server`. however, if you're on a non-root route and refresh, you'll get a 404. to fix this, i've included a simple .htaccess file for apache servers that redirects 404s to index.html
+the easiest way to start development is just any basic server setup, like running `python -m http.server`—but, if you're on a non-root route and refresh, you'll get a 404. to fix this, i've added a simple .htaccess file for apache servers that redirects 404s to index.html
 
 ## todo:
 
@@ -28,11 +28,11 @@ the main two differences between this and a react project are:
 
 1. the use of ES modules
 
-- so you'll have to add modules to the importmap in index.html
+-- so you'll have to add modules to the importmap in index.html
 
 2. the use of htm templates instead of jsx
 
-- [github.com/developit/htm](https://github.com/developit/htm)
+-- [github.com/developit/htm](https://github.com/developit/htm)
 
 ### useful reading/guides
 
