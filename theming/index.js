@@ -16,6 +16,7 @@ const themes = {
   spaceDark: addCommon(t.space.dark),
   spaceLight: addCommon(t.space.light),
 }
+themes.default = { dark: themes.forestDark, light: themes.forestLight }
 const ThemeContext = createContext(themes.earthDark)
 
 export { themes, GlobalStyles, ThemeContext }

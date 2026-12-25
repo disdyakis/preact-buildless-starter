@@ -12,7 +12,7 @@ import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
 
-function WithHeaderFooter() {
+function HeaderFooterRoutes() {
   return html`
     <${Fragment}>
       <${Nav}>
@@ -33,18 +33,11 @@ function WithHeaderFooter() {
   `
 }
 
-function A() {
-  return html`<h2>Test!</h2>`
-}
-
-const matchTheme = (e, query, setTheme) => {
-  const newTheme = (e) =>
-    e.matches ? { ...themes.earthDark } : { ...themes.earthLight }
+const matchTheme = (e, query) => {
   if (query.theme && Object.hasOwn(themes, query.theme)) {
-    return { ...themes[query.theme], setTheme }
-  } else {
-    return newTheme(prefersDark)
+    return themes[query.theme]
   }
+  return e.matches ? themes.default.dark : themes.default.light
 }
 
 function App() {
@@ -63,8 +56,8 @@ function App() {
     <${ThemeContext} value=${theme}>
       <${GlobalStyles} />
       <${Router}>
-        <${Route} path="/a" component=${A} />
-        <${Route} default path="/*" component=${WithHeaderFooter} />
+        <!-- <${Route} path="/a" component= /> -->
+        <${Route} default path="/*" component=${HeaderFooterRoutes} />
       <//>
     <//>
   `
@@ -72,4 +65,7 @@ function App() {
 
 const useTheme = () => useContext(ThemeContext)
 setup(h, undefined, useTheme)
-render(html`<${LocationProvider}><${App} /><//`, document.getElementById('app'))
+render(
+  html`<${LocationProvider}><${App} /><//>`,
+  document.getElementById('app')
+)
