@@ -1,0 +1,9 @@
+node_modules/
+.npm
+*.tgz
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+*.sublime*

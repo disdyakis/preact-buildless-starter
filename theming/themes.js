@@ -1,0 +1,82 @@
+import { earth, forest, sea, space } from './colors.js'
+
+function colorsToLightTheme(palette) {
+  return {
+    foreground: {
+      primary: palette.A[0],
+      secondary: palette.A[1],
+      tertiary: palette.A[2],
+    },
+    background: {
+      primary: palette.B[7],
+      secondary: palette.C[7],
+      tertiary: palette.C[6],
+    },
+    accent: {
+      primary: palette.B[1],
+      secondary: palette.D[2],
+      tertiary: `color-mix(in lab, ${palette.A[1]} 50%, ${palette.D[2]} 50%)`,
+    },
+    code: {
+      foreground: palette.A[0],
+      background: palette.B[4],
+      alfa: palette.A[3],
+      bravo: palette.D[7],
+      charlie: palette.D[2],
+      delta: palette.B[5],
+      echo: palette.D[7],
+      foxtrot: palette.B[7],
+    },
+  }
+}
+
+function colorsToDarkTheme(palette) {
+  return {
+    foreground: {
+      primary: palette.C[7],
+      secondary: palette.C[6],
+      tertiary: palette.C[5],
+    },
+    background: {
+      primary: palette.A[0],
+      secondary: palette.A[1],
+      tertiary: palette.A[2],
+    },
+    accent: {
+      primary: palette.B[5],
+      secondary: palette.D[3],
+      tertiary: `color-mix(in lab, ${palette.C[7]} 50%, ${palette.D[3]} 50%)`,
+    },
+    code: {
+      foreground: palette.C[7],
+      background: palette.B[4],
+      alfa: palette.C[4],
+      bravo: palette.B[2],
+      charlie: palette.B[0],
+      delta: palette.D[2],
+      echo: palette.B[5],
+      foxtrot: palette.B[0],
+    },
+  }
+}
+
+const themes = {
+  earth: {
+    dark: colorsToDarkTheme(earth),
+    light: colorsToLightTheme(earth),
+  },
+  forest: {
+    dark: colorsToDarkTheme(forest),
+    light: colorsToLightTheme(forest),
+  },
+  sea: {
+    dark: colorsToDarkTheme(sea),
+    light: colorsToLightTheme(sea),
+  },
+  space: {
+    dark: colorsToDarkTheme(space),
+    light: colorsToLightTheme(space),
+  },
+}
+
+export { themes }

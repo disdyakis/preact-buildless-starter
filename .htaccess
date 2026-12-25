@@ -1,0 +1,9 @@
+<ifModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    # if file exists, serve that file
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # otherwise serve /index.html (which handles routing and 404 errors)
+    RewriteRule (.*) /index.html [QSA,L]
+</ifModule>

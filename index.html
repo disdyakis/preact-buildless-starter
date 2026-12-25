@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="mask-icon"
+      href="/safari-pinned-tab.svg?v=4f32ecc8f43d"
+      color="#000000"
+    />
+    <link
+      rel="icon"
+      href="/public/favicon.svg?v=4f32ecc8f43d"
+      type="image/svg+xml"
+    />
+    <link rel="icon" href="/public/favicon.ico?v=4f32ecc8f43d" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+    <link rel="manifest" href="/public/manifest.webmanifest" />
+    <link rel="stylesheet" href="/public/reset.css" />
+    <link
+      rel="stylesheet"
+      href="./node_modules/microlighter/dist/themes/dracula.css"
+    />
+    <script
+      type="module"
+      src="./node_modules/microlighter/dist/microlighter.min.js"
+    ></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "preact": "./node_modules/preact/dist/preact.mjs",
+          "preact/": "./node_modules/preact/",
+          "preact/hooks": "./node_modules/preact/hooks/dist/hooks.mjs",
+          "htm": "./node_modules/htm/dist/htm.mjs",
+          "goober": "./node_modules/goober/dist/goober.esm.js",
+          "goober/global": "./node_modules/goober/global/dist/goober-global.esm.js",
+          "htm/preact": "./node_modules/htm/preact/index.mjs",
+          "preact-iso": "./node_modules/preact-iso/src/index.js",
+          "@preact/signals": "./node_modules/@preact/signals/dist/signals.mjs",
+          "@preact/signals-core": "./node_modules/@preact/signals-core/dist/signals-core.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body data-syntax-theme="custom">
+    <div id="app"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

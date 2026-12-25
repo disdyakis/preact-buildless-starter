@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "goober": "^2.2.0",
+    "htm": "^3.1.1",
+    "microlighter": "^2.2.0",
+    "preact": "^11.3.0",
+    "preact-iso": "^2.12.2"
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-css-order": "^2.2.0"
+  },
+  "prettier": {
+    "arrowParens": "always",
+    "importOrder": [
+      "<THIRD_PARTY_MODULES>",
+      "@/(.*)$",
+      "^[./]"
+    ],
+    "plugins": [
+      "@trivago/prettier-plugin-sort-imports",
+      "prettier-plugin-css-order"
+    ],
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "useTabs": false
+  }
+}

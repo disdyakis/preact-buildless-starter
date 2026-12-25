@@ -1,0 +1,14 @@
+/* TEAM */                            
+Webmaster: Michael Turenne
+Site: michaelturenne.com
+Location: San Francisco, USA
+
+/* THANKS */
+Name: SVG Repo, https://www.svgrepo.com
+Note: Favicon vector icon
+
+/* SITE */
+Last update: 2026-12-20
+Standards: HTML5, CSS3
+Components: Preact, Goober
+Software: Sublime Text 3, iTerm2
