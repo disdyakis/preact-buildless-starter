@@ -14,7 +14,7 @@ export const GlobalStyles = createGlobalStyles`
   }
   body.preload, body.preload * {
     transition: none !important;
-    animation-duration: 0.001s !important;
+    animation-duration: 0s !important;
   }
   html {
     font-optical-sizing: auto;
@@ -25,6 +25,7 @@ export const GlobalStyles = createGlobalStyles`
     flex-direction: column;
     gap: 1rem;
     min-height: 100dvh;
+    transition: 0.5s, min-height 0s;
   }
   main {
     align-self: center;

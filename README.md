@@ -18,6 +18,7 @@ the easiest way to start development is just any basic server setup, like runnin
 - style buttons/form elements
 - basic animation/page(css) transitions
 - a11y audit
+  - revisit microlighter themes (some text is too low contrast)
 - set up linting
 - productionizing guide
   - go through and document all fields that needs to be changed, e.g.:
