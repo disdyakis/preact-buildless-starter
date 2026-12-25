@@ -1,59 +1,101 @@
+# Preact Buildless Starter
+
+[![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=fff)](#)&nbsp;&nbsp;[![version](https://img.shields.io/badge/version-0.1.0-blue)](#)&nbsp;&nbsp;[![CC BY-NC-SA 4.0][cc-by-nc-sa-shield]][cc-by-nc-sa]&nbsp;&nbsp;[![No AI](https://custom-icon-badges.demolab.com/badge/No%20AI-2f2f2f?logo=non-ai&logoColor=white)](#)&nbsp;&nbsp;[![fuck ice](https://custom-icon-badges.demolab.com/badge/Fuck%20ICE-grey?logo=fuck-ice)](#)
+
+starter for a buildless preact project with the following features:
+
+- buildless preact development (preact)
+- routing (preact-iso)
+- css-in-js (goober)
+- syntax highlighting (minlighter)
+
+## getting started
+
+the easiest way to start development is just any basic server setup, such as running `python -m http.server`. however, if you're on a non-root route and refresh, you'll get a 404. to fix this, i've included a simple .htaccess file for apache servers that redirects 404s to index.html
+
+## todo:
+
+- style buttons/form elements
+- basic animation/page(css) transitions
+- a11y audit
+- set up linting
+
+## notes:
+
+### migrating from react
+
+the main two differences between this and a react project are:
+
+1. the use of ES modules
+
+- so you'll have to add modules to the importmap in index.html
+
+2. the use of htm templates instead of jsx
+
+- [github.com/developit/htm](https://github.com/developit/htm)
+
+### useful reading/guides
+
+- [preact buildless guide](https://preactjs.com/guide/v11/no-build-workflows)
+- [buildless preact + routing](https://ricardoanderegg.com/posts/preact-without-build-step-including-routing/)
+- [setting up local apache server on mac](https://medium.com/@abhijithgopan11/setting-up-a-local-server-on-macos-with-apache-e2ede03f4a5)
+
+### project structure
+
+- assets: non-favicon media assets
+- components: preact components
+- pages: components consumed by Router
+- public: static, non-js files (images/favicons, reset.css, etc.)
+- theming: see styling section below
+- app.js: main js file which does the following things:
+  1.  creates the ThemeContext so that the theme we build can be used by any component in the shadow DOM
+  2.  creates the App component which is rendered into the #app div of index.html
+  3.  adds a listener for changes to whether the browser is requesting a light or dark theme
+  4.  routers, nav, and footer behavior and structure is defined
+- humans.txt: https://humanstxt.org - i just think it's neat
+- index.html: the actual webpage being served up
+- llms.txt: a, probably futile, attempt to deter llms from scrapping the site, same with robots.txt. for anything with actual teeth you'll have to use something at the server/routing level
+
+### styling
+
+- themeing/global.js
+  - opinionated global css styling
+  - header/typography scale is a minor second. sizing is all in rems with the base being 16px
+- theming/colors.js
+  - definition of colors (current themes are from https://base2t.one)
+- theming/common.js
+  - this is where you can define any non-color values or mixins to use in multiple components
+- theming/themes.js
+  - this is where the base colors from ./colors.js are converted into light and dark color themes
+- theming/index.js
+  - combines color themes from themes.js with the export from common.js
+  - exports those new themes, the ThemeContext object, and GlobalStyles from ./global.js
+- theme:
+  - the theme is made up of three color types (foreground, background, accent)
+  - a11y requirements:
+    - foreground.primary needs to be legible on all background colors
+    - all accent colors need to be legible on background.primary
+    - accent.primary needs to be legible on background.tertiary
+    - background.primary needs to be legible on accent.primary (<mark> tag)
+  - generally accent.primary color indicates interactivity, accent.secondary for decorative/informational elements, and accent.tertiary for headings/other text
+
+### other resources used
+
 - https://www.sammapix.com/blog/favicon-best-practices-2026
 - https://farrelldan.github.io/ai-bot-directory/
 - https://www.svgrepo.com
+
+### bookmarks (potential future todos)
 
 https://github.com/cryptpad/cryptpad-api-examples/tree/main
 https://github.com/alloc/preact-in-motion
 https://paletacolorpro.com/en/dark-mode-guide
 https://paletacolorpro.com/en/dark-mode-converter
-https://plausible.io/#pricing
+https://plausible.io/
 
-1. npm i
-2. python -m http.server
-   2.a spin up apache server so the .htaccess can route urls correctly for the SPA
+## License
 
-todo:
+[preact-buildless-starter](https://github.com/disdyakis/preact-buildless-starter) © 2026 by [michael turenne](https://michaelturenne.com) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)&nbsp;<img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""  width=16>&nbsp;<img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""  width=16>&nbsp;<img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" width=16>&nbsp;<img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" width=16>
 
-- style buttons/form elements
-- basic animation/page(css) transitions
-- check everything for a11y
-
-notes:
-structure:
-
-- components
-  - where preact components (using htm templating) go
-- pages
-  - where pages (components consumed by Router) go
-- public
-  - any static, non-js files (images/favicons, reset.css, etc.)
-- theming: see styling section below
-- .gitignore: tells git what files to ignore for version control purposes
-- .htaccess: apache config file, used here only for modrewrite so that going to website.com/contact actually serves you the file website.com/index.html (necessary for the preact Router component to work as expected so you can refresh the page on website.com/contact and actually get served the contact page)
-- app.js: main js file which does the following things:
-  1.  creates the ThemeContext (from the goober package) so that the theme we build can be used by any component in the shadow DOM
-  2.  creates the App component which is rendered into the #app div of index.html
-  3.  inside of the App component, a listener is added for changes to whether the browser is requesting a light or dark theme (users probably won't ever notice this but it's nice to be able to switch from light to dark themes for testing purposes without refreshing)
-  4.  goober's setup function is called before the preact render function which both provides the theme we import and allows goober to work
-  5.  inside the App component this is where I put the Nav component and also where the preact Router definition lives (the Nav component is going to be on every page, hence why it's here, and I also wrote the Nav component so that it takes NavLinks as children, so you can define the links in Nav right next to where you're adding the pages and you don't have to switch between different files)
-- humans.txt: https://humanstxt.org - i just think it's neat
-- index.html: the actual webpage being served up
-- llms.txt: a, probably futile, attempt to deter llms from scrapping the site, same with robots.txt. for anything with actual teeth you'll have to use something at the server/routing level
-  - e.g. you could block user agents with .htaccess rules, but there's nothing stopping an llm scraper or an llm agent from just using a different user agent and disguising themselves as a normal chrome/safari/firefox user for instance
-- package.json:
-  list of packages used by the importmap in index.html, use npm i to install them into a node_modules folder in this directory
-- README.md: this file
-  styling:
-- test pages: /typography, /color, /elements
-- opinionated global css styling in themeing/global.js
-  - header/typography scale is a minor second, sizing is all in rems with the base being 16px
-  - generally trying to use accent color to indicate interactivity and accent2 for decorative/informational elements
-  - scope/logic of this file is css styling that is not the purview of reset.css and has to do with base elements, i.e. how you want (mostly) every h1 to appear—there's no class or id level styling here
-  - the other files in theme have to do with dark/light theme, as well as general theme parameters (e.g. a padding function so in a component you can say `${({theme}) => theme.padding(2)};` to define/use what's essentially a mixin relevant to your theme
-  - lastly, colors is where i put all my colors, which gets used by the themes
-- colors requirements
-  - okay so primary on top of all three bgs needs to be legible
-  - accent on bg[2] needs to be legible and background.primary on accent needs to be legible (mark)
-  - accent/2 on background.primary needs to be legible (visited links, list markers)
-  - colors used in code formatting theme need to be legible on bg[2]
-  - currently using primary color @50% opacity for caption styling, should just be a grey that's legible on background.primary
+[cc-by-nc-sa]: http://creativecommons.org/licenses/by-nc-sa/4.0/
+[cc-by-nc-sa-shield]: https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg
