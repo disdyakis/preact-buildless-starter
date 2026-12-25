@@ -12,6 +12,10 @@ export const GlobalStyles = createGlobalStyles`
   body, body * {
     transition: all 1s;
   }
+  body.preload, body.preload * {
+    transition: none !important;
+    animation-duration: 0.001s !important;
+  }
   html {
     font-optical-sizing: auto;
   }
@@ -114,6 +118,38 @@ export const GlobalStyles = createGlobalStyles`
     height: 2px;
     margin: 2rem auto;
     width: 80%;
+  }
+  .b612-regular {
+  font-family: "B612", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.b612-mono-regular {
+  font-family: "B612 Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.b612-mono-bold {
+  font-family: "B612 Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.b612-mono-regular-italic {
+  font-family: "B612 Mono", monospace;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.b612-mono-bold-italic {
+  font-family: "B612 Mono", monospace;
+  font-weight: 700;
+  font-style: italic;
+}
+  input, input *, select, textarea {
+    font-family: "B612 Mono", monospace;
   }
   ins {
     color: ${({ theme }) => theme.foreground.primary};

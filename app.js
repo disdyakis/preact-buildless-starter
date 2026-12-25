@@ -6,10 +6,13 @@ import { Counter } from '/components/counter.js'
 import { Footer } from '/components/footer.js'
 import { Nav, NavLink } from '/components/nav.js'
 import { useStateWithSetter } from '/hooks/stateWithSetter.js'
-import { Colors, NotFound, Typography } from '/pages/index.js'
+import { Colors, NotFound, Typography, Elements } from '/pages/index.js'
 import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+window.addEventListener('load', () => {
+  document.body.classList.remove('preload')
+})
 
 function HeaderFooterRoutes() {
   return html`
@@ -17,12 +20,14 @@ function HeaderFooterRoutes() {
       <${NavLink} href="/">home<//>
       <${NavLink} href="/colors">colors<//>
       <${NavLink} href="/typography">typography<//>
+      <${NavLink} href="/elements">elements<//>
     <//>
     <main>
       <${Router}>
         <${Route} path="/" component=${Counter} />
         <${Route} path="/typography" component=${Typography} />
         <${Route} path="/colors" component=${Colors} />
+        <${Route} path="/elements" component=${Elements} />
         <${Route} default component=${NotFound} />
       <//>
     </main>

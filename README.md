@@ -19,8 +19,29 @@ the easiest way to start development is just any basic server setup, like runnin
 - basic animation/page(css) transitions
 - a11y audit
 - set up linting
+- productionizing guide
+  - go through and document all fields that needs to be changed, e.g.:
+    - content of description meta tag in index.html
+    - window title in index.html
+    - name and description in manaifest.webmanifest
+    - etc.
+  - font optimzation:
+    - switch from webfonts to local fonts
+    - prefer variable fonts
+    - remove unused glyphs with fontforge
+  - script/syntax to prune or ignore all dev-specific files for uploading
+    - node_modules, README.md, package.json, LICENSE, .gitignore, .git
+  - just to have it/to test performance gains, you can run the javascript and css through a minimizer
 
 ## notes:
+
+### system font stack
+
+for pwa's/performance
+
+```js
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+```
 
 ### migrating from react
 
@@ -76,7 +97,7 @@ the main two differences between this and a react project are:
     - foreground.primary needs to be legible on all background colors
     - all accent colors need to be legible on background.primary
     - accent.primary needs to be legible on background.tertiary
-    - background.primary needs to be legible on accent.primary (<mark> tag)
+    - background.primary needs to be legible on accent.primary (\<mark> tag)
   - generally accent.primary color indicates interactivity, accent.secondary for decorative/informational elements, and accent.tertiary for headings/other text
 
 ### other resources used
@@ -84,14 +105,13 @@ the main two differences between this and a react project are:
 - https://www.sammapix.com/blog/favicon-best-practices-2026
 - https://farrelldan.github.io/ai-bot-directory/
 - https://www.svgrepo.com
+- https://hail2u.github.io/mn/
 
-### bookmarks (potential future todos)
+### bookmarks (potential future todos/forks)
 
-https://github.com/cryptpad/cryptpad-api-examples/tree/main
-https://github.com/alloc/preact-in-motion
-https://paletacolorpro.com/en/dark-mode-guide
-https://paletacolorpro.com/en/dark-mode-converter
-https://plausible.io/
+- https://github.com/cryptpad/cryptpad-api-examples
+- https://github.com/alloc/preact-in-motion
+- https://declarative-dragging.github.io
 
 ## License
 
