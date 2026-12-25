@@ -1,6 +1,5 @@
 import { setup, styled } from 'goober'
 import { h, html, render } from 'htm/preact'
-import { Fragment } from 'preact'
 import { LocationProvider, Route, Router, useLocation } from 'preact-iso'
 import { useContext, useEffect, useState } from 'preact/hooks'
 import { Counter } from '/components/counter.js'
@@ -14,22 +13,20 @@ const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
 
 function HeaderFooterRoutes() {
   return html`
-    <${Fragment}>
-      <${Nav}>
-        <${NavLink} href="/">home<//>
-        <${NavLink} href="/colors">colors<//>
-        <${NavLink} href="/typography">typography<//>
-      <//>
-      <main>
-        <${Router}>
-          <${Route} path="/" component=${Counter} />
-          <${Route} path="/typography" component=${Typography} />
-          <${Route} path="/colors" component=${Colors} />
-          <${Route} default component=${NotFound} />
-        <//>
-      </main>
-      <${Footer} />
+    <${Nav}>
+      <${NavLink} href="/">home<//>
+      <${NavLink} href="/colors">colors<//>
+      <${NavLink} href="/typography">typography<//>
     <//>
+    <main>
+      <${Router}>
+        <${Route} path="/" component=${Counter} />
+        <${Route} path="/typography" component=${Typography} />
+        <${Route} path="/colors" component=${Colors} />
+        <${Route} default component=${NotFound} />
+      <//>
+    </main>
+    <${Footer} />
   `
 }
 

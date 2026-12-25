@@ -1,6 +1,5 @@
 import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { Fragment } from 'preact'
 import { useState } from 'preact/hooks'
 import { Button } from '/components/button.js'
 
@@ -17,13 +16,11 @@ export function Counter() {
   const [count, setCount] = useState(0)
 
   return html`
-    <${Fragment}>
-      <h1>counter</h1>
-      <${Wrapper}>
-        <${Button} action=${() => setCount(count - 1)}>-<//>
-        <div style="min-width: 3ch; text-align: center;">${count}</div>
-        <${Button} action=${() => setCount(count + 1)}>+<//>
-      <//>
+    <h1>counter</h1>
+    <${Wrapper}>
+      <${Button} action=${() => setCount(count - 1)}>-<//>
+      <div style="min-width: 3ch; text-align: center;">${count}</div>
+      <${Button} action=${() => setCount(count + 1)}>+<//>
     <//>
   `
 }

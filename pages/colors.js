@@ -1,6 +1,5 @@
 import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { Fragment } from 'preact'
 import { useCallback, useContext } from 'preact/hooks'
 import { ThemeContext, themes } from '/theming/index.js'
 
@@ -45,21 +44,17 @@ function Colors() {
     setTheme({ ...theme, setTheme })
   }
   return html`
-    <${Fragment}>
-      <h1>Colors</h1>
-      <h2>Themes</h2>
-      ${Object.entries(themes)
-        .filter(([key, theme]) => key != 'default')
-        .map(
-          ([key, theme]) => html`
-            <${Fragment}>
-              <${h3} onClick=${() => changeTheme(theme)}>${key}<//>
-              <${Theme} onClick=${() => changeTheme(theme)} theme=${theme} />
-            <//>
-          `
-        )}
-      <br />
-    <//>
+    <h1>Colors</h1>
+    <h2>Themes</h2>
+    ${Object.entries(themes)
+      .filter(([key, theme]) => key != 'default')
+      .map(
+        ([key, theme]) => html`
+          <${h3} onClick=${() => changeTheme(theme)}>${key}<//>
+          <${Theme} onClick=${() => changeTheme(theme)} theme=${theme} />
+        `
+      )}
+    <br />
   `
 }
 
