@@ -48,14 +48,16 @@ function Colors() {
     <${Fragment}>
       <h1>Colors</h1>
       <h2>Themes</h2>
-      ${Object.entries(themes).map(
-        ([key, theme]) => html`
-          <${Fragment}>
-            <${h3} onClick=${() => changeTheme(theme)}>${key}<//>
-            <${Theme} onClick=${() => changeTheme(theme)} theme=${theme} />
-          <//>
-        `
-      )}
+      ${Object.entries(themes)
+        .filter(([key, theme]) => key != 'default')
+        .map(
+          ([key, theme]) => html`
+            <${Fragment}>
+              <${h3} onClick=${() => changeTheme(theme)}>${key}<//>
+              <${Theme} onClick=${() => changeTheme(theme)} theme=${theme} />
+            <//>
+          `
+        )}
       <br />
     <//>
   `
