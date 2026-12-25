@@ -28,11 +28,11 @@ the main two differences between this and a react project are:
 
 1. the use of ES modules
 
-   so you'll have to add modules to the importmap in index.html
+   - so you'll have to add modules to the importmap in index.html
 
 2. the use of htm templates instead of jsx
 
-   [github.com/developit/htm](https://github.com/developit/htm)
+   - [github.com/developit/htm](https://github.com/developit/htm)
 
 ### useful reading/guides
 
