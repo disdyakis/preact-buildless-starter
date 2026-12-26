@@ -68,6 +68,9 @@ export const GlobalStyles = createGlobalStyles`
   button {
     touch-action: manipulation;
   }
+  button, input, input *, select, textarea {
+    font-family: "B612 Mono", monospace;
+  }
   blockquote {
     padding: 1rem;
     margin: 1rem;
@@ -149,9 +152,6 @@ export const GlobalStyles = createGlobalStyles`
   font-weight: 700;
   font-style: italic;
 }
-  input, input *, select, textarea {
-    font-family: "B612 Mono", monospace;
-  }
   ins {
     color: ${({ theme }) => theme.foreground.primary};
     text-decoration: underline 0.1rem wavy ${({ theme }) => theme.accent.secondary};

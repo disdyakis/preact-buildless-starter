@@ -17,6 +17,7 @@ the easiest way to start development is just any basic server setup, like runnin
 
 - style buttons/form elements
 - basic animation/page(css) transitions
+  - view transitions with the View Transition API
 - a11y audit
   - revisit microlighter themes (some text is too low contrast)
 - set up linting
@@ -61,6 +62,7 @@ the main two differences between this and a react project are:
 - [preact buildless guide](https://preactjs.com/guide/v11/no-build-workflows)
 - [buildless preact + routing](https://ricardoanderegg.com/posts/preact-without-build-step-including-routing/)
 - [setting up local apache server on mac](https://medium.com/@abhijithgopan11/setting-up-a-local-server-on-macos-with-apache-e2ede03f4a5)
+- [view transition api in react](https://frontendatscale.com/issues/43/)
 
 ### project structure
 
@@ -107,6 +109,7 @@ the main two differences between this and a react project are:
 - https://farrelldan.github.io/ai-bot-directory/
 - https://www.svgrepo.com
 - https://hail2u.github.io/mn/
+- https://a11y-style-guide.com/style-guide/section-general.html
 
 ### bookmarks (potential future todos/forks)
 
