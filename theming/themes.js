@@ -7,11 +7,13 @@ function colorsToLightTheme(palette) {
       primary: palette.A[0],
       secondary: palette.A[1],
       tertiary: palette.A[2],
+      disabled: palette.C[3],
     },
     background: {
       primary: palette.B[7],
       secondary: palette.C[7],
       tertiary: palette.C[6],
+      disabled: palette.C[6],
     },
     accent: {
       primary: palette.B[1],
@@ -38,11 +40,13 @@ function colorsToDarkTheme(palette) {
       primary: palette.C[7],
       secondary: palette.C[6],
       tertiary: palette.C[5],
+      disabled: palette.C[2],
     },
     background: {
       primary: palette.A[0],
       secondary: palette.A[1],
       tertiary: palette.A[2],
+      disabled: `hsl(from ${palette.A[1]} h calc(s/2) l)`,
     },
     accent: {
       primary: palette.B[5],

@@ -12,6 +12,9 @@ const div = styled('div')`
 
 const button = styled('button')`
   ${({ theme }) => theme.button()}
+  &:disabled {
+    ${({ theme }) => theme.disabled()}
+  }
 `
 
 const input = styled('input')`
@@ -30,7 +33,7 @@ const input = styled('input')`
     margin-right: 1rem;
     border: none;
     border-right: 1px solid ${({ theme }) => theme.background.tertiary};
-    border-radius: 0;
+    border-radius: 3px 0 0 3px;
     font-family: 'B612 Mono', monospace;
   }
   &:not(&[type='file']) {
@@ -42,6 +45,9 @@ const input = styled('input')`
     &::-webkit-color-swatch-wrapper {
       border: none;
       padding: 0;
+    }
+    &:disabled::-webkit-color-swatch-wrapper {
+      opacity: 0.25;
     }
     &::-webkit-color-swatch {
       border: none;
@@ -61,6 +67,14 @@ const input = styled('input')`
     height: 1.15em;
     color: ${({ theme }) => theme.accent.primary};
     font: inherit;
+
+    &:disabled {
+      border-color: ${({ theme }) => theme.background.tertiary};
+
+      &:checked::before {
+        color: ${({ theme }) => theme.foreground.disabled};
+      }
+    }
   }
   &[type='checkbox']::before {
     content: '';
@@ -87,6 +101,14 @@ const input = styled('input')`
     height: 1.15em;
     color: ${({ theme }) => theme.accent.primary};
     font: inherit;
+
+    &:disabled {
+      border-color: ${({ theme }) => theme.background.tertiary};
+
+      &:checked::before {
+        background-color: ${({ theme }) => theme.foreground.disabled};
+      }
+    }
   }
   &[type='radio']:checked::before {
     position: absolute;
@@ -136,12 +158,25 @@ const input = styled('input')`
   background-color: ${({ theme }) => theme.background.secondary};
   border: 1px solid ${({ theme }) => theme.background.tertiary};
   border-radius: 4px;
+
+  &:not(:disabled)::placeholder {
+    color: ${({ theme }) => theme.accent.primary};
+  }
+
+  &:not(&[type='range']):disabled,
+  &[type='file']:disabled::file-selector-button {
+    ${({ theme }) => theme.disabled()}
+  }
 `
 
 const select = styled('select')`
   &::picker-icon {
     content: '⌄';
     line-height: 0.75em;
+  }
+
+  &:disabled {
+    ${({ theme }) => theme.disabled()}
   }
   appearance: base-select;
   font-size: 0.833rem;
@@ -160,6 +195,11 @@ const textarea = styled('textarea')`
   background-color: ${({ theme }) => theme.background.secondary};
   border: 1px solid ${({ theme }) => theme.background.tertiary};
   border-radius: 4px;
+  transition: none;
+
+  &:disabled {
+    ${({ theme }) => theme.disabled()}
+  }
 `
 
 function Elements() {
@@ -170,48 +210,27 @@ function Elements() {
     <${div}>
       <${button}>button<//>
       <${input} type="date" name="date" id="date" />
-      <!-- for the input type date -->
       <${input} type="datetime" name="datetime" id="datetime" />
-      <!-- for both date and time -->
-      <${input} type="email" name="email" id="email" />
-      <!-- for email input -->
+      <${input} type="email" placeholder="email@aldf.com" name="email" id="email" />
       <${input} type="password" name="password" id="password" />
-      <!-- to enter password -->
       <${input} type="file" name="file" id="file" />
-      <!-- to upload file -->
       <${input} type="week" name="week" id="week" />
-      <!-- to enter the week -->
       <${input} type="button" value="click" />
-      <!-- for the input button -->
       <${input} type="checkbox" name="checkbox" id="checkbox" />
-      <!-- to select multiple inputs -->
       <${input} type="color" name="color" id="color" />
-      <!-- to pic the color -->
       <${input} type="url" name="url" id="url" />
-      <!-- for the https url inputs -->
       <${input} type="time" name="time" id="time" />
-      <!-- to select the time -->
       <${input} type="text" name="text" id="text" />
-      <!-- for the text input only for limited characters -->
       <${textarea} name="" id="" cols="30" rows="10"></textarea>
-      <!-- text range could be managable with the cols and rows value -->
       <${input} type="tel" name="tel" id="tel" />
-      <!-- takes only mobile numbers -->
       <${input} type="submit" value="submit" />
-      <!-- to submit the form -->
       <${input} type="search" name="search" id="search" />
-      <!-- for search functionality -->
       <${input} type="reset" value="reset" />
-      <!-- resets the given inputs to its original state -->
       <${input} type="range" name="range" id="range" />
-      <!-- kind of progress bar that tells the range -->
       <${input} type="radio" name="radio" id="radio" />
       <${input} type="radio" name="radio" id="radio" />
-      <!-- we can choose only one input from many -->
       <${input} type="number" name="number" id="number" />
-      <!-- takes only numeric values -->
       <${input} type="month" name="month" id="month" />
-      <!-- takes the month as input-->
       <${input}
         type="image"
         width="16px"
@@ -219,11 +238,39 @@ function Elements() {
         src=${`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%0A%3Cg%20id%3D%22Interface%20%2F%20Download%22%3E%0A%3Cpath%20id%3D%22Vector%22%20d%3D%22M6%2021H18M12%203V17M12%2017L17%2012M12%2017L7%2012%22%20stroke%3D%22%23${theme.background.primary.replace('#', '')}%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E`}
         alt="emoji"
       />
-      <!-- image as input and alt text should be must and should the image is from my local folder -->
       <${input} type="hidden" name="hidden" />
-      <!-- will hide the input -->
       <${select} name="color" id="color">
-        <!-- will select the input from the dropdown -->
+        <option value="blue">Blue</option>
+        <option value="white">White</option>
+        <option value="pink">Pink</option>
+        <option value="gold">Gold</option>
+      <//>
+    <//>
+
+    <h3>disabled</h3>
+    <${div}>
+      <${button} disabled>button<//>
+      <${input} disabled type="date" name="date" id="date" />
+      <${input} disabled type="email" placeholder="email@aldf.com" name="email" id="email" />
+      <${input} disabled type="file" name="file" id="file" />
+      <${input} disabled type="button" value="click" />
+      <${input} disabled type="checkbox" name="checkbox" id="checkbox" />
+      <${input} disabled checked type="checkbox" name="checkbox" id="checkbox" />
+      <${input} disabled type="color" name="color" id="color" />
+      <${textarea} disabled cols="30" rows="10"><//>
+      <${input} disabled type="submit" value="submit" />
+      <${input} disabled type="reset" value="reset" />
+      <${input} disabled type="range" name="range" id="range" />
+      <${input} disabled checked type="radio" name="radio" id="radio" />
+      <${input} disabled type="radio" name="radio" id="radio" />
+      <${input} disabled
+        type="image"
+        width="16px"
+        height="16px"
+        src=${`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%0A%3Cg%20id%3D%22Interface%20%2F%20Download%22%3E%0A%3Cpath%20id%3D%22Vector%22%20d%3D%22M6%2021H18M12%203V17M12%2017L17%2012M12%2017L7%2012%22%20stroke%3D%22%23${theme.foreground.disabled.replace('#', '')}%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E`}
+        alt="emoji"
+      />
+      <${select} disabled name="color" id="color">
         <option value="blue">Blue</option>
         <option value="white">White</option>
         <option value="pink">Pink</option>
