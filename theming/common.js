@@ -1,14 +1,50 @@
 const border = function () {
-  return `
+	return `
 		border-radius: 0px;
-		border: 1px solid ${this.primary};
+		border: 1px solid ${this.foreground.primary};
 	`
 }
 
 const padding = ({ theme }) => `
-	padding: 32px;
+	padding: 2rem;
 `
 
-const common = { border, padding }
+const button = function () {
+	return `
+  background-color: ${this.accent.primary};
+  border: 1px solid ${this.background.tertiary};
+  border-radius: 4px;
+  color: ${this.background.primary};
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+  transition: 100ms background-color;
+  font-size: 0.833rem;
+
+  @media (hover: hover) {
+	  &:hover {
+	    font-weight: 700;
+	  }
+	}
+
+  &:active {
+    background-color: ${this.accent.secondary};
+  }
+
+  &::after {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    content: attr(data-text);
+    font-weight: 700;
+    user-select: none;
+    @media speech {
+      display: none;
+    }
+  }
+	`
+}
+
+const common = { border, button, padding }
 
 export { common }

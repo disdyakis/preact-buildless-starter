@@ -2,6 +2,7 @@ import { earth, forest, sea, space } from './colors.js'
 
 function colorsToLightTheme(palette) {
   return {
+    colorScheme: 'light',
     foreground: {
       primary: palette.A[0],
       secondary: palette.A[1],
@@ -32,6 +33,7 @@ function colorsToLightTheme(palette) {
 
 function colorsToDarkTheme(palette) {
   return {
+    colorScheme: 'dark',
     foreground: {
       primary: palette.C[7],
       secondary: palette.C[6],

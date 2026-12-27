@@ -7,6 +7,7 @@ export const GlobalStyles = createGlobalStyles`
     background-image: url("/assets/background.png");
     background-color: ${({ theme }) => theme.background.primary};
     color: ${({ theme }) => theme.foreground.primary};
+    color-scheme: ${({ theme }) => theme.colorScheme};
     font-family: "Jost", sans-serif;
   }
   body, body * {
@@ -47,8 +48,10 @@ export const GlobalStyles = createGlobalStyles`
     color: ${({ theme }) => theme.foreground.primary};
     text-decoration-color: color-mix(in srgb, ${({ theme }) => theme.foreground.primary} 50%, transparent);
   }
-  a:hover {
-    text-decoration-color: initial;
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-color: initial;
+    }
   }
   a:visited {
     color: ${({ theme }) => theme.accent.primary};
@@ -115,6 +118,9 @@ export const GlobalStyles = createGlobalStyles`
   }
   h5, h6 {
     font-style: italic;
+  }
+  small {
+    font-size: 0.833rem;
   }
   hr {
     background: repeating-linear-gradient(90deg, ${({ theme }) => theme.accent.secondary} 0 3px, transparent 0px 18px);
