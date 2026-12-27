@@ -41,7 +41,8 @@ const input = styled('input')`
     border-radius: 3px 0 0 3px;
     font-family: 'B612 Mono', monospace;
   }
-  &[type='image'] {
+  &[type='image'],
+  &[type='color'] {
     box-sizing: content-box;
     padding: 0 0.25rem !important;
     height: 24px;

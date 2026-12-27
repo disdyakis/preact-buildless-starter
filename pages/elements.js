@@ -10,6 +10,67 @@ const div = styled('div')`
   flex-wrap: wrap;
   gap: 1rem;
 `
+const fieldset = styled('fieldset')`
+  display: flex;
+
+  &[outline='true'] {
+    border-style: solid;
+    border-color: ${({ theme }) => theme.background.secondary};
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  &:not([outline='true']) {
+    border: 0;
+  }
+
+  &[inline='true'] {
+    flex-direction: row;
+    gap: 2rem;
+  }
+  &:not([inline='true']) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+`
+const legend = styled('legend')`
+  color: ${({ theme }) => theme.accent.tertiary};
+  fieldset[outline='true'] > & {
+    margin-left: 1rem;
+    padding: 0 1rem;
+  }
+`
+const label = styled('label')`
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  color: ${({ theme }) => theme.accent.tertiary};
+
+  span.error {
+    height: 0;
+    color: ${({ theme }) => theme.accent.secondary};
+    font-size: smaller;
+  }
+
+  input[type='range'] {
+    margin-top: 0.5625rem;
+  }
+  &:has(> input[type='checkbox'], > input[type='radio']) {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+
+    &:not([accent]) {
+      color: unset;
+    }
+  }
+`
+
+const form = styled('form')`
+  display: grid;
+  row-gap: 1rem;
+`
 
 function Elements() {
   const theme = useContext(ThemeContext)
@@ -86,6 +147,52 @@ function Elements() {
       <//>
     <//>
     <h3>forms</h3>
+    <${form} accept-charset="UTF-8">
+      <${fieldset} outline inline>
+        <${legend}>fieldset<//>
+        <${label}>email:
+          <${select} name="Enrollment Term" required>
+            <option selected disabled value="">--select option--</option>
+            <option value="option">option</option>
+          </select>
+        <//>
+        <${label} accent for="subscribe">
+          subscribe:
+          <${input} type="checkbox" name="subscribe" />
+        <//>
+      <//>
+      <${fieldset} inline>
+        <${legend}>Which is the best color?<//>
+        <${label} for="purple"><${input} name="colorOption" type="radio" id="purple" />Purple<//>
+        <${label} for="aubergine"><${input} name="colorOption" type="radio" id="aubergine" />Aubergine<//>
+        <${label} for="magenta"><${input} name="colorOption" type="radio" id="magenta" />Magenta<//>
+        <${label} for="all"><${input} name="colorOption" type="radio" id="all" />All of the above<//>
+      <//>
+      <${fieldset}>
+        <${legend}>Which is the best color?<//>
+        <${label} for="red"><${input} name="group2" type="radio" id="red" />Purple<//>
+        <${label} for="yellow"><${input} name="group2" type="radio" id="yellow" />Aubergine<//>
+        <${label} for="blue"><${input} name="group2" type="radio" id="blue" />Magenta<//>
+        <${label} for="none"><${input} name="group2" type="radio" id="none" />All of the above<//>
+      <//>
+      <${label} for="error">
+        error
+        <${input} type="text" id="d"/>
+        <span class="error">this is an error</span>
+      <//>
+      <${label} for="beee">blue<${input} type="text" id="beee"/><//>
+      <${label} for="a">red<${input} type="range" id="a"/><//>
+      <${label} for="b">green<${input} type="color" id="b"/><//>
+      <${label} for="b">green<${input} type="file" id="b"/><//>
+      <${label} for="c">pink
+        <${select} name="color" id="color">
+          <option value="blue">Blue</option>
+          <option value="white">White</option>
+          <option value="pink">Pink</option>
+          <option value="gold">Gold</option>
+        <//>
+      <//>
+    <//>
   `
 }
 
