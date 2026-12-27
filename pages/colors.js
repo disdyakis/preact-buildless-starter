@@ -54,7 +54,6 @@ function Colors() {
           <${Theme} onClick=${() => changeTheme(theme)} theme=${theme} />
         `
       )}
-    <br />
   `
 }
 

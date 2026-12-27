@@ -6,6 +6,37 @@ const button = styled('button')`
     ${({ theme }) => theme.disabled()}
   }
 `
+const fieldset = styled('fieldset')`
+  display: flex;
+
+  &[outline='true'] {
+    border-style: solid;
+    border-color: ${({ theme }) => theme.background.secondary};
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  &:not([outline='true']) {
+    border: 0;
+  }
+  &[inline='true'] {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+  &:not([inline='true']) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+`
+
+const form = styled('form')`
+  display: flex;
+  flex-flow: row wrap;
+  font-family: 'B612 Mono', monospace;
+  font-size: 0.833rem;
+  gap: 1rem 2rem;
+`
 
 const input = styled('input')`
   background-color: ${({ theme }) => theme.background.secondary};
@@ -56,8 +87,9 @@ const input = styled('input')`
     border-color: ${({ theme }) => theme.accent.primary};
     border-radius: 2px;
     background-color: ${({ theme }) => theme.background.primary};
-    width: 1.15em;
-    height: 1.15em;
+    padding: 0 !important;
+    width: 15px;
+    height: 15px;
     color: ${({ theme }) => theme.accent.primary};
     font: inherit;
 
@@ -105,7 +137,9 @@ const input = styled('input')`
     border-color: ${({ theme }) => theme.accent.primary};
     border-radius: 50%;
     background-color: ${({ theme }) => theme.background.primary};
-    height: 1.15em;
+    padding: 0 !important;
+    width: 15px;
+    height: 15px;
     color: ${({ theme }) => theme.accent.primary};
     font: inherit;
 
@@ -160,6 +194,54 @@ const input = styled('input')`
   }
 `
 
+const label = styled('label')`
+  align-items: flex-start;
+  color: ${({ theme }) => theme.accent.tertiary};
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0;
+
+  span.error,
+  span.value {
+    height: 0;
+    font-size: smaller;
+  }
+  span.error {
+    color: ${({ theme }) => theme.accent.secondary};
+  }
+  span.value {
+    color: ${({ theme }) => theme.foreground.primary};
+  }
+
+  &:has(input[type='range']):has(span.value) {
+    justify-content: space-between;
+  }
+  &:has(> input[type='checkbox'], > input[type='radio']) {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+
+    &:not([accent]) {
+      color: unset;
+    }
+  }
+  &:not(:has(> input[type='checkbox'], > input[type='radio'])) {
+    & > :first-child {
+      margin-top: 0.25rem;
+    }
+  }
+`
+
+const legend = styled('legend')`
+  color: ${({ theme }) => theme.accent.tertiary};
+  padding-bottom: 1rem;
+
+  fieldset[outline='true'] > & {
+    margin-left: 1rem;
+    padding: 0 1rem;
+  }
+`
+
 const select = styled('select')`
   appearance: base-select;
   background-color: ${({ theme }) => theme.background.secondary};
@@ -193,4 +275,4 @@ const textarea = styled('textarea')`
     ${({ theme }) => theme.disabled()}
   }
 `
-export { button, input, select, textarea }
+export { button, fieldset, form, input, label, legend, select, textarea }

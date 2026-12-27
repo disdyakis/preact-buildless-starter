@@ -15,7 +15,6 @@ the easiest way to start development is just any basic server setup, like runnin
 
 ## todo:
 
-- style buttons/form elements
 - basic animation/page(css) transitions
   - view transitions with the View Transition API
 - a11y audit

@@ -6,6 +6,7 @@ const footer = styled('footer')`
   display: flex;
   justify-content: space-between;
   gap: 2rem;
+  margin-top: 1rem;
   overflow-wrap: break-word;
   padding: 1rem;
 `
