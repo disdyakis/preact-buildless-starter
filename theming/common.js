@@ -23,6 +23,7 @@ const button = function () {
   border: 1px solid ${this.background.tertiary};
   border-radius: 4px;
   color: ${this.background.primary};
+  height: 26px;
   font-weight: 400;
   padding: 0.25rem 0.5rem;
   transition: 100ms background-color;
