@@ -185,10 +185,11 @@ export const GlobalStyles = createGlobalStyles`
     margin-bottom: 1rem;
   }
   pre, code, kbd, tt, var, samp {
-    background-color: ${({ theme }) => theme.background.secondary};
+    # background-color: color-mix(in oklab, ${({ theme }) => theme.background.primary} 75%, ${({ theme }) => theme.background.secondary} 25%);
+    background-color: ${({ theme }) => theme.code.background};
     border-radius: 4px;
     border: 1px solid ${({ theme }) => theme.background.tertiary};
-    color: ${({ theme }) => theme.accent.primary};
+    color: ${({ theme }) => theme.code.foreground};
     padding: 4px;
     font: 13px monospace;
   }

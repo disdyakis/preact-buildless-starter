@@ -93,7 +93,6 @@ const input = styled('input')`
     width: 15px;
     height: 15px;
     color: ${({ theme }) => theme.accent.primary};
-    font: inherit;
 
     &::before {
       content: '';
@@ -103,7 +102,7 @@ const input = styled('input')`
       &::before {
         content: '✓';
         color: ${({ theme }) => theme.background.primary};
-        font-size: 0.9rem;
+        font-size: 1rem;
       }
     }
     &:disabled {
@@ -145,7 +144,6 @@ const input = styled('input')`
     width: 15px;
     height: 15px;
     color: ${({ theme }) => theme.accent.primary};
-    font: inherit;
 
     &:disabled {
       border-color: ${({ theme }) => theme.background.tertiary};
@@ -177,6 +175,10 @@ const input = styled('input')`
     padding: 0 !important;
     height: 0.5em;
     accent-color: ${({ theme }) => theme.accent.primary};
+
+    &:disabled {
+      background-color: ${({ theme }) => theme.background.disabled};
+    }
 
     &::-webkit-slider-runnable-track {
       margin: 0 -2px;

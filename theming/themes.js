@@ -11,9 +11,9 @@ function colorsToLightTheme(palette) {
     },
     background: {
       primary: palette.B[7],
-      secondary: palette.C[7],
-      tertiary: palette.C[6],
-      disabled: palette.C[6],
+      secondary: `color-mix(in lab, ${palette.B[7]} 75%, ${palette.B[6]} 25%)`,
+      tertiary: palette.B[6],
+      disabled: palette.C[4],
     },
     accent: {
       primary: palette.B[1],
@@ -22,13 +22,13 @@ function colorsToLightTheme(palette) {
     },
     code: {
       foreground: palette.A[0],
-      background: palette.B[4],
-      alfa: palette.A[3],
-      bravo: palette.D[7],
-      charlie: palette.D[2],
-      delta: palette.B[5],
-      echo: palette.D[7],
-      foxtrot: palette.B[7],
+      background: `color-mix(in lab, ${palette.B[7]} 85%, ${palette.B[6]} 15%)`,
+      alfa: palette.D[2],
+      bravo: palette.D[2],
+      charlie: palette.D[0],
+      delta: palette.B[2],
+      echo: palette.D[1],
+      foxtrot: palette.B[0],
     },
   }
 }
@@ -55,13 +55,13 @@ function colorsToDarkTheme(palette) {
     },
     code: {
       foreground: palette.C[7],
-      background: palette.B[4],
-      alfa: palette.C[4],
-      bravo: palette.B[2],
-      charlie: palette.B[0],
-      delta: palette.D[2],
-      echo: palette.B[5],
-      foxtrot: palette.B[0],
+      background: `color-mix(in lab, ${palette.A[0]} 50%, ${palette.A[1]} 50%)`,
+      alfa: palette.C[5],
+      bravo: palette.B[4],
+      charlie: palette.B[5],
+      delta: palette.D[4],
+      echo: palette.B[6],
+      foxtrot: palette.B[5],
     },
   }
 }
