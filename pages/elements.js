@@ -11,6 +11,7 @@ import {
   select,
   textarea,
 } from '/components/native.js'
+import { Slider } from '/components/slider.js'
 import { ThemeContext } from '/theming/index.js'
 
 const div = styled('div')`
@@ -129,11 +130,7 @@ function Elements() {
         <span class="error">this is an error</span>
       <//>
       <${label} for="beee">blue<${input} type="text" id="beee"/><//>
-      <${label} for="a">
-        red
-        <${input} type="range" id="a"/>
-        <span class="value">9.2</span>
-      <//>
+      <${Slider} for="a" inputProps=${{ id: 'a', min: '0', max: '10', value: '5', step: '0.1' }} caption="volume"/>
       <${label} for="b">green<${input} type="color" id="b"/><//>
       <${label} for="b">green<${input} type="file" id="b"/><//>
       <${label} for="c">pink

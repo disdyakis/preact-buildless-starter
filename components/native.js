@@ -80,6 +80,8 @@ const input = styled('input')`
   }
   &[type='checkbox'] {
     display: grid;
+    flex-grow: 0;
+    flex-shrink: 0;
     place-content: center;
     appearance: none;
     transition: none;
@@ -130,6 +132,8 @@ const input = styled('input')`
   &[type='radio'] {
     display: grid;
     position: relative;
+    flex-grow: 0;
+    flex-shrink: 0;
     place-content: center;
     appearance: none;
     transition: none;
@@ -215,6 +219,10 @@ const label = styled('label')`
 
   &:has(input[type='range']):has(span.value) {
     justify-content: space-between;
+    span.value {
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
   }
   &:has(> input[type='checkbox'], > input[type='radio']) {
     flex-direction: row;
