@@ -25,7 +25,7 @@ function Elements() {
   const theme = useContext(ThemeContext)
   return html`
     <h1>elements</h1>
-    <h3>inputs</h3>
+    <h2>inputs</h2>
     <${div}>
       <${button}>button<//>
       <${input} type="date" name="date" id="date" />
@@ -65,7 +65,7 @@ function Elements() {
         <option value="gold">Gold</option>
       <//>
     <//>
-    <h3>disabled</h3>
+    <h2>disabled</h2>
     <${div}>
       <${button} disabled>button<//>
       <${input} disabled type="date" name="date" id="date" />
@@ -95,7 +95,7 @@ function Elements() {
         <option value="gold">Gold</option>
       <//>
     <//>
-    <h3>forms</h3>
+    <h2>forms</h2>
     <${form} accept-charset="UTF-8">
       <${fieldset} style="flex-grow: 2;" outline inline>
         <${legend}>fieldset<//>
