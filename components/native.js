@@ -170,15 +170,21 @@ const input = styled('input')`
   &[type='range'] {
     -webkit-appearance: none;
     appearance: none;
+    outline: 1px solid ${({ theme }) => theme.background.tertiary};
     border: none;
     border-radius: 8px;
-    background-color: ${({ theme }) => theme.background.tertiary};
+    background-color: ${({ theme }) => theme.background.secondary};
     padding: 0 !important;
     height: 0.5em;
     accent-color: ${({ theme }) => theme.accent.primary};
 
     &::-webkit-slider-runnable-track {
       margin: 0 -2px;
+    }
+
+    &[type='range']::-webkit-slider-thumb {
+      position: relative;
+      z-index: 5;
     }
   }
 
