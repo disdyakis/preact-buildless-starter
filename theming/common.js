@@ -25,6 +25,7 @@ const button = function () {
   color: ${this.background.primary};
   height: 26px;
   font-weight: 400;
+  line-height: 0;
   padding: 0.25rem 0.5rem;
   transition: 100ms background-color;
   font-size: 0.833rem;
