@@ -16,6 +16,8 @@ the easiest way to start development is just any basic server setup, like runnin
 ## todo:
 
 - advanced page -> page animation with the View Transition API
+  - make paragraph text for grapefruit blog post transition better
+  - figure out how to make it so the blog post transitions don't affect each other or the slide-in/slide-out page transitions
 - a11y audit
 - set up linting
 - productionizing guide

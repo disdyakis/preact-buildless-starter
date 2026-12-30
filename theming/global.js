@@ -1,12 +1,41 @@
 import { createGlobalStyles } from 'goober/global'
 
 export const GlobalStyles = createGlobalStyles`
+  @media (prefers-reduced-motion) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
   main {
     view-transition-name: content;
   }
 /* Apply view transitions to the named element */
 ::view-transition-image-pair(content) {
   overflow: hidden;
+}
+
+::view-transition-new(blog-header-1),
+::view-transition-old(blog-header-1) {
+  width: fit-content;
+}
+
+::view-transition-old(blog-text-1),
+::view-transition-new(blog-text-1) {
+  width: fit-content;
+  /* Make the text views match the height of their group */
+  height: 100%;
+  /* Set the other dimension to auto,
+     which for images means they maintain their aspect ratio */
+  max-height: unset;
+  font-size: 1rem;
+}
+::view-transition-new(blog-text-1) {
+  outline: 1px solid blue !important;
+}
+
+::view-transition-old(blog-text-1) {
 }
 
 ::view-transition-old(content) {

@@ -3,6 +3,7 @@ import { html } from 'htm/preact'
 
 const footer = styled('footer')`
   border-top: 1px solid ${({ theme }) => theme.background.tertiary};
+  color: ${({ theme }) => theme.accent.tertiary};
   display: flex;
   justify-content: space-between;
   gap: 2rem;

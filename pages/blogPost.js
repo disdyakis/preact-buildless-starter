@@ -13,9 +13,16 @@ const card = {
 function BlogPost({ params }) {
   const card = cards.find((a) => a.id == params.id)
   return html`
-    <img style="margin: 0 auto; max-width: 250px" src=${card.image} />
-    <h1>${card.heading}</h1>
-    <p>${card.text}</p>
+    <img
+      style="view-transition-name: blog-img-${params.id}; margin: 0 auto; max-width: 250px"
+      src=${card.image}
+    />
+    <h1 style="view-transition-name: blog-header-${params.id};">
+      ${card.heading}
+    </h1>
+    <p class="post" style="view-transition-name: blog-text-${params.id};">
+      ${card.text}
+    </p>
   `
 }
 

@@ -37,15 +37,18 @@ const p = styled('p')`
   -webkit-box-orient: vertical;
   margin-bottom: 0;
   max-height: 80px;
+  padding: 0;
 `
 
-export function Card({ image, text, heading, onClick }) {
+export function Card({ id, image, text, heading, onClick }) {
   return html`
     <${Box} onClick=${onClick}>
-      <${img} src=${image} />
+      <${img} style="view-transition-name: blog-img-${id};" src=${image} />
       <${Wrapper}>
-        <h2>${heading}</h2>
-        <${p}> ${text} <//>
+        <h2 style="view-transition-name: blog-header-${id};">${heading}</h2>
+        <${p} class="card" style="view-transition-name: blog-text-${id};">
+          ${text}
+        <//>
       <//>
     <//>
   `
