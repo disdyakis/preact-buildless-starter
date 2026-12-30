@@ -5,7 +5,7 @@
 starter for a buildless preact project with the following features:
 
 - buildless preact development (preact)
-- routing (preact-iso)
+- routing (wouter)
 - css-in-js (goober)
 - syntax highlighting (minlighter)
 
@@ -18,7 +18,6 @@ the easiest way to start development is just any basic server setup, like runnin
 - basic animation/page(css) transitions
   - view transitions with the View Transition API
 - a11y audit
-  - revisit microlighter themes (some text is too low contrast)
 - set up linting
 - productionizing guide
   - go through and document all fields that needs to be changed, e.g.:

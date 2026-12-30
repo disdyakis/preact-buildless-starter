@@ -1,7 +1,14 @@
 import { setup, styled } from 'goober'
 import { h, html, render } from 'htm/preact'
-import { LocationProvider, Route, Router, useLocation } from 'preact-iso'
 import { useContext, useEffect, useState } from 'preact/hooks'
+import { flushSync } from 'react-dom'
+import {
+  useSearchParams,
+  Switch,
+  Router,
+  Route,
+  useLocation,
+} from 'wouter-preact'
 import { Counter } from '/components/counter.js'
 import { Footer } from '/components/footer.js'
 import { Nav, NavLink } from '/components/nav.js'
@@ -9,48 +16,73 @@ import { useStateWithSetter } from '/hooks/stateWithSetter.js'
 import { Colors, NotFound, Typography, Elements } from '/pages/index.js'
 import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
+const aroundNav = (navigate, to, options) => {
+  if (!document.startViewTransition) {
+    navigate(to, options)
+    return
+  }
+
+  document.startViewTransition(() => {
+    flushSync(() => {
+      navigate(to, options)
+    })
+  })
+}
+
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
 window.addEventListener('load', () => {
   document.body.classList.remove('preload')
 })
 
 function HeaderFooterRoutes() {
+  const { path } = useLocation()
+  const pages = [
+    { path: '/', linkText: 'home', component: Counter },
+    { path: '/colors', linkText: 'colors', component: Colors },
+    { path: '/typography', linkText: 'typography', component: Typography },
+    { path: '/elements', linkText: 'elements', component: Elements },
+  ]
   return html`
-    <${Nav}>
-      <${NavLink} href="/">home<//>
-      <${NavLink} href="/colors">colors<//>
-      <${NavLink} href="/typography">typography<//>
-      <${NavLink} href="/elements">elements<//>
-    <//>
-    <main>
-      <${Router}>
-        <${Route} path="/" component=${Counter} />
-        <${Route} path="/typography" component=${Typography} />
-        <${Route} path="/colors" component=${Colors} />
-        <${Route} path="/elements" component=${Elements} />
-        <${Route} default component=${NotFound} />
+    <${Router} aroundNav=${aroundNav}>
+      <${Nav}>
+        ${pages.map(
+          ({ path, linkText }) =>
+            html`<${NavLink} key=${linkText} href=${path}>${linkText}<//>`
+        )}
       <//>
-    </main>
-    <${Footer} />
+      <main>
+        <${Switch}>
+          ${pages.map(
+            (page) =>
+              html`<${Route} key=${page.linkText} path=${page.path}>
+                <${page.component} />
+              <//>`
+          )}
+          <${Route} default component=${NotFound} />
+        <//>
+      </main>
+      <${Footer} />
+    <//>
   `
 }
 
 const matchTheme = (e, query) => {
-  if (query.theme && Object.hasOwn(themes, query.theme)) {
-    return themes[query.theme]
+  const theme = query.get('theme')
+  if (theme && Object.hasOwn(themes, theme)) {
+    return themes[theme]
   }
   return e.matches ? themes.default.dark : themes.default.light
 }
 
 function App() {
-  const { query } = useLocation()
+  const [searchParams] = useSearchParams()
   const [theme, setTheme] = useStateWithSetter(
     'setTheme',
-    matchTheme(prefersDark, query)
+    matchTheme(prefersDark, searchParams)
   )
   useEffect(() => {
     prefersDark.addEventListener('change', function themeHandler(e) {
-      setTheme(matchTheme(e, query), false)
+      setTheme(matchTheme(e, searchParams), false)
     })
     return () => prefersDark.removeEventListener('change', themeHandler)
   }, [])
@@ -67,7 +99,4 @@ function App() {
 
 const useTheme = () => useContext(ThemeContext)
 setup(h, undefined, useTheme)
-render(
-  html`<${LocationProvider}><${App} /><//>`,
-  document.getElementById('app')
-)
+render(html`<${App} />`, document.getElementById('app'))

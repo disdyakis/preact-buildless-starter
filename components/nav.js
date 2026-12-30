@@ -1,6 +1,6 @@
 import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { useLocation } from 'preact-iso'
+import { Link, useLocation } from 'wouter-preact'
 
 const nav = styled('nav')`
   display: flex;
@@ -19,12 +19,12 @@ const nav = styled('nav')`
   }
 `
 
-const a = styled('a')`
+const StyledLink = styled(Link)`
   transition: all 250ms;
   &:visited {
     color: ${({ theme }) => theme.foreground.primary};
   }
-  &[active='true'] {
+  &[active] {
     pointer-events: none;
     color: ${({ theme }) => theme.accent.primary};
     text-decoration: none;
@@ -36,10 +36,10 @@ function Nav({ children }) {
 }
 
 function NavLink({ children, href }) {
-  const { path } = useLocation()
+  const [path] = useLocation()
   const active = path === href
   return html`
-    <${a} href=${href} active=${active} tabindex="${active ? -1 : 0}">
+    <${StyledLink} href=${href} active=${active} tabindex="${active ? -1 : 0}">
       ${children}
     <//>
   `
