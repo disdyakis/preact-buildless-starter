@@ -16,17 +16,30 @@ import { useStateWithSetter } from '/hooks/stateWithSetter.js'
 import { Colors, NotFound, Typography, Elements } from '/pages/index.js'
 import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
+const pages = [
+  { path: '/', linkText: 'home', component: Counter },
+  { path: '/colors', linkText: 'colors', component: Colors },
+  { path: '/typography', linkText: 'typography', component: Typography },
+  { path: '/elements', linkText: 'elements', component: Elements },
+]
 const aroundNav = (navigate, to, options) => {
   if (!document.startViewTransition) {
     navigate(to, options)
     return
   }
-
-  document.startViewTransition(() => {
-    flushSync(() => {
-      navigate(to, options)
+  const isGoingBack =
+    pages.findIndex((a) => a.path == to) <
+    pages.findIndex((a) => a.path == window.location.pathname)
+  document.documentElement.classList.toggle('going-back', isGoingBack)
+  document
+    .startViewTransition(() => {
+      flushSync(() => {
+        navigate(to, options)
+      })
     })
-  })
+    .finished.then(() => {
+      document.documentElement.classList.remove('going-back')
+    })
 }
 
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
@@ -36,12 +49,6 @@ window.addEventListener('load', () => {
 
 function HeaderFooterRoutes() {
   const { path } = useLocation()
-  const pages = [
-    { path: '/', linkText: 'home', component: Counter },
-    { path: '/colors', linkText: 'colors', component: Colors },
-    { path: '/typography', linkText: 'typography', component: Typography },
-    { path: '/elements', linkText: 'elements', component: Elements },
-  ]
   return html`
     <${Router} aroundNav=${aroundNav}>
       <${Nav}>

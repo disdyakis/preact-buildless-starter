@@ -1,6 +1,59 @@
 import { createGlobalStyles } from 'goober/global'
 
 export const GlobalStyles = createGlobalStyles`
+  main {
+    view-transition-name: content;
+  }
+/* Apply view transitions to the named element */
+::view-transition-image-pair(content) {
+  overflow: hidden;
+}
+
+::view-transition-old(content) {
+  animation: slide-out-left 0.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+::view-transition-new(content) {
+  animation: slide-in-right 0.5s ease-out;
+}
+
+.going-back::view-transition-old(content) {
+  animation: slide-out-right 0.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+.going-back::view-transition-new(content) {
+  animation: slide-in-left 0.5s ease-out;
+}
+
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
   /* css for high-level elements organized by structure */
   html,
   body {
@@ -174,6 +227,8 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
   mark {
     background-color: ${({ theme }) => theme.accent.primary};
     color: ${({ theme }) => theme.background.primary};
+    font-style: italic;
+    font-weight: bolder;
   }
   ol { list-style: inside decimal; }
   ol, ul {

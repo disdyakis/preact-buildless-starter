@@ -37,7 +37,7 @@ function Typography() {
     <p>
       This paragraph has <strong>bold text</strong>, <em>italic text</em>,
       <a href="https://#">a link</a>, and <code>inline code</code>, and
-      <mark>a mark tag</mark>. Duis aute irure dolor in reprehenderit in
+      ${' '}<mark>a mark tag</mark>. Duis aute irure dolor in reprehenderit in
       voluptate velit esse cillum dolore eu fugiat nulla pariatur.
     </p>
     <hr />
