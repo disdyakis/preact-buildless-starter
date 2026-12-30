@@ -13,7 +13,14 @@ import { Counter } from '/components/counter.js'
 import { Footer } from '/components/footer.js'
 import { Nav, NavLink } from '/components/nav.js'
 import { useStateWithSetter } from '/hooks/stateWithSetter.js'
-import { Colors, NotFound, Typography, Elements } from '/pages/index.js'
+import {
+  Colors,
+  Blog,
+  BlogPost,
+  NotFound,
+  Typography,
+  Elements,
+} from '/pages/index.js'
 import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
 const pages = [
@@ -21,6 +28,7 @@ const pages = [
   { path: '/colors', linkText: 'colors', component: Colors },
   { path: '/typography', linkText: 'typography', component: Typography },
   { path: '/elements', linkText: 'elements', component: Elements },
+  { path: '/blog', linkText: 'blog', component: Blog },
 ]
 const aroundNav = (navigate, to, options) => {
   if (!document.startViewTransition) {
@@ -65,6 +73,7 @@ function HeaderFooterRoutes() {
                 <${page.component} />
               <//>`
           )}
+          <${Route} path="/blog/:id" component=${BlogPost} />
           <${Route} default component=${NotFound} />
         <//>
       </main>
