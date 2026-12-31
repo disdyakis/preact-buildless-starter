@@ -21,6 +21,7 @@ import {
   Typography,
   Elements,
 } from '/pages/index.js'
+import { PreviousLocationProvider } from '/providers/PreviousLocationProvider.js'
 import { GlobalStyles, ThemeContext, themes } from '/theming/index.js'
 
 const pages = [
@@ -30,14 +31,17 @@ const pages = [
   { path: '/elements', linkText: 'elements', component: Elements },
   { path: '/blog', linkText: 'blog', component: Blog },
 ]
+const pagesIndex = pages.entries().reduce((acc, [key, entry]) => {
+  acc[entry.path] = key
+  return acc
+}, {})
 const aroundNav = (navigate, to, options) => {
   if (!document.startViewTransition) {
     navigate(to, options)
     return
   }
-  const isGoingBack =
-    pages.findIndex((a) => a.path == to) <
-    pages.findIndex((a) => a.path == window.location.pathname)
+  const from = window.location.pathname
+  const isGoingBack = pagesIndex[to] < pagesIndex[from]
   document.documentElement.classList.toggle('going-back', isGoingBack)
   document
     .startViewTransition(() => {
@@ -59,25 +63,27 @@ function HeaderFooterRoutes() {
   const { path } = useLocation()
   return html`
     <${Router} aroundNav=${aroundNav}>
-      <${Nav}>
-        ${pages.map(
-          ({ path, linkText }) =>
-            html`<${NavLink} key=${linkText} href=${path}>${linkText}<//>`
-        )}
-      <//>
-      <main>
-        <${Switch}>
+      <${PreviousLocationProvider}>
+        <${Nav}>
           ${pages.map(
-            (page) =>
-              html`<${Route} key=${page.linkText} path=${page.path}>
-                <${page.component} />
-              <//>`
+            ({ path, linkText }) =>
+              html`<${NavLink} key=${linkText} href=${path}>${linkText}<//>`
           )}
-          <${Route} path="/blog/:id" component=${BlogPost} />
-          <${Route} default component=${NotFound} />
         <//>
-      </main>
-      <${Footer} />
+        <main>
+          <${Switch}>
+            ${pages.map(
+              (page) =>
+                html`<${Route} key=${page.linkText} path=${page.path}>
+                  <${page.component} />
+                <//>`
+            )}
+            <${Route} path="/blog/:id" component=${BlogPost} />
+            <${Route} default component=${NotFound} />
+          <//>
+        </main>
+        <${Footer} />
+      <//>
     <//>
   `
 }

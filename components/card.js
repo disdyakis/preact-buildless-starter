@@ -40,17 +40,31 @@ const p = styled('p')`
   padding: 0;
 `
 
-export function Card({ id, image, text, heading, onClick }) {
+export function Card({ from, id, image, text, heading, onClick }) {
+  const [clicked, setClicked] = useState(false)
+  const vtn = clicked || from
   return html`
     <${Box}
-      id="blog-card${id}"
-      data-view-transition-name="blog-box"
-      onClick=${onClick}
+      style="view-transition-name: ${vtn ? 'blog-box' : 'none'};"
+      onClick=${() => {
+        setClicked(true)
+        onClick()
+      }}
     >
-      <${img} data-view-transition-name="blog-img" src=${image} />
+      <${img}
+        style="view-transition-name: ${vtn ? 'blog-img' : 'none'};"
+        src=${image}
+      />
       <${Wrapper}>
-        <h2 data-view-transition-name="blog-header">${heading}</h2>
-        <${p} class="card" data-view-transition-name="blog-text"> ${text} <//>
+        <h2 style="view-transition-name: ${vtn ? 'blog-header' : 'none'};">
+          ${heading}
+        </h2>
+        <${p}
+          class="card"
+          style="view-transition-name: ${vtn ? 'blog-text' : 'none'};"
+        >
+          ${text}
+        <//>
       <//>
     <//>
   `
