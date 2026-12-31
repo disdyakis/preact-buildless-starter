@@ -1,0 +1,103 @@
+@media (prefers-reduced-motion) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+main {
+  view-transition-name: content;
+}
+::view-transition-image-pair(content) {
+  overflow: hidden;
+}
+
+::view-transition-group(blog-header),
+::view-transition-group(blog-img),
+::view-transition-group(blog-text) {
+  z-index: 10;
+}
+
+::view-transition-new(blog-header),
+::view-transition-old(blog-header) {
+  width: fit-content;
+}
+
+::view-transition-new(blog-text),
+::view-transition-old(blog-text) {
+  width: fit-content;
+  height: fit-content;
+  object-fit: none;
+  object-position: left;
+}
+
+::view-transition-old(blog-box) {
+  animation: explode 0.2s ease-out;
+  animation-fill-mode: forwards;
+}
+
+::view-transition-new(blog-box) {
+  animation: implode 0.2s ease-out;
+  animation-fill-mode: forwards;
+}
+
+::view-transition-new(content) {
+  animation: slide-in-right 0.5s ease-out;
+}
+::view-transition-old(content) {
+  animation: slide-out-left 0.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+.going-back::view-transition-new(content) {
+  animation: slide-in-left 0.5s ease-out;
+}
+.going-back::view-transition-old(content) {
+  animation: slide-out-right 0.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: scale(500%);
+    transform-origin: center;
+    opacity: 0;
+  }
+}
+
+@keyframes implode {
+  from {
+    transform: scale(500%);
+    transform-origin: left;
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

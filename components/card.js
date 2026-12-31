@@ -42,13 +42,15 @@ const p = styled('p')`
 
 export function Card({ id, image, text, heading, onClick }) {
   return html`
-    <${Box} style="view-transition-name: blog-box-${id};" onClick=${onClick}>
-      <${img} style="view-transition-name: blog-img-${id};" src=${image} />
+    <${Box}
+      id="blog-card${id}"
+      data-view-transition-name="blog-box"
+      onClick=${onClick}
+    >
+      <${img} data-view-transition-name="blog-img" src=${image} />
       <${Wrapper}>
-        <h2 style="view-transition-name: blog-header-${id};">${heading}</h2>
-        <${p} class="card" style="view-transition-name: blog-text-${id};">
-          ${text}
-        <//>
+        <h2 data-view-transition-name="blog-header">${heading}</h2>
+        <${p} class="card" data-view-transition-name="blog-text"> ${text} <//>
       <//>
     <//>
   `
