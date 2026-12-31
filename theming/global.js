@@ -16,26 +16,33 @@ export const GlobalStyles = createGlobalStyles`
   overflow: hidden;
 }
 
+::view-transition-group(blog-header-1),
+::view-transition-group(blog-img-1),
+::view-transition-group(blog-text-1) {
+  z-index: 10;
+}
+
 ::view-transition-new(blog-header-1),
 ::view-transition-old(blog-header-1) {
   width: fit-content;
 }
 
-::view-transition-old(blog-text-1),
-::view-transition-new(blog-text-1) {
+::view-transition-new(blog-text-1),
+::view-transition-old(blog-text-1) {
+  object-fit: none;
+  object-position: left;
   width: fit-content;
-  /* Make the text views match the height of their group */
-  height: 100%;
-  /* Set the other dimension to auto,
-     which for images means they maintain their aspect ratio */
-  max-height: unset;
-  font-size: 1rem;
-}
-::view-transition-new(blog-text-1) {
-  outline: 1px solid blue !important;
+  height: fit-content;
 }
 
-::view-transition-old(blog-text-1) {
+::view-transition-old(blog-box-1) {
+  animation: explode 0.2s ease-out;
+  animation-fill-mode: forwards;
+}
+
+::view-transition-new(blog-box-1) {
+  animation: implode 0.2s ease-out;
+  animation-fill-mode: forwards;
 }
 
 ::view-transition-old(content) {
@@ -59,6 +66,22 @@ export const GlobalStyles = createGlobalStyles`
 @keyframes slide-out-left {
   to {
     transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes explode {
+  to {
+    transform: scale(500%);
+    transform-origin: center;
+    opacity: 0;
+  }
+}
+
+@keyframes implode {
+  from {
+    transform: scale(500%);
+    transform-origin: left;
     opacity: 0;
   }
 }
