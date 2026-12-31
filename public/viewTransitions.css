@@ -19,6 +19,11 @@ main {
   z-index: 10;
 }
 
+::view-transition-new(blog-img),
+::view-transition-old(blog-img) {
+  height: 100%;
+}
+
 ::view-transition-new(blog-header),
 ::view-transition-old(blog-header) {
   width: fit-content;
