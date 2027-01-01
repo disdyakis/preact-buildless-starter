@@ -2,6 +2,7 @@
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
+    /* eslint-disable-next-line "css/no-important" */
     animation: none !important;
   }
 }

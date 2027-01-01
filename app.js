@@ -1,14 +1,8 @@
-import { setup, styled } from 'goober'
+import { setup } from 'goober'
 import { h, html, render } from 'htm/preact'
-import { useContext, useEffect, useState } from 'preact/hooks'
+import { useContext, useEffect } from 'preact/hooks'
 import { flushSync } from 'react-dom'
-import {
-  useSearchParams,
-  Switch,
-  Router,
-  Route,
-  useLocation,
-} from 'wouter-preact'
+import { useSearchParams, Switch, Router, Route } from 'wouter-preact'
 import { Counter } from '/components/counter.js'
 import { Footer } from '/components/footer.js'
 import { Nav, NavLink } from '/components/nav.js'
@@ -60,7 +54,6 @@ window.addEventListener('load', () => {
 })
 
 function HeaderFooterRoutes() {
-  const { path } = useLocation()
   return html`
     <${Router} aroundNav=${aroundNav}>
       <${PreviousLocationProvider}>
@@ -106,6 +99,7 @@ function App() {
     prefersDark.addEventListener('change', function themeHandler(e) {
       setTheme(matchTheme(e, searchParams), false)
     })
+    // eslint-disable-next-line no-undef
     return () => prefersDark.removeEventListener('change', themeHandler)
   }, [])
   return html`

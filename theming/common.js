@@ -5,7 +5,7 @@ const border = function () {
   `
 }
 
-const padding = ({ theme }) => `
+const padding = () => `
   padding: 2rem;
 `
 

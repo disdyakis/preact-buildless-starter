@@ -1,7 +1,4 @@
-import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { useState } from 'preact/hooks'
-import { Card } from '/components/card.js'
 import { cards } from '/store/cards.js'
 
 function BlogPost({ params }) {

@@ -1,4 +1,3 @@
-import { styled } from 'goober'
 import { html } from 'htm/preact'
 
 function NotFound() {

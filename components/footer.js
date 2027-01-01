@@ -16,7 +16,7 @@ const span = styled('span')`
   display: inline-block;
 `
 
-export function Footer(props) {
+export function Footer() {
   return html`
     <${footer}>
       <span>

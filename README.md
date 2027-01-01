@@ -15,34 +15,44 @@ the easiest way to start development is just any basic server setup, like runnin
 
 ## todo:
 
-- advanced page -> page animation with the View Transition API
-  - make paragraph text for grapefruit blog post transition better
-  - figure out how to make it so the blog post transitions don't affect each other or the slide-in/slide-out page transitions
 - a11y audit
-- set up linting
 - productionizing guide
-  - go through and document all fields that needs to be changed, e.g.:
-    - content of description meta tag in index.html
-    - window title in index.html
-    - name and description in manaifest.webmanifest
-    - etc.
-  - font optimzation:
-    - switch from webfonts to local fonts
-    - prefer variable fonts
-    - remove unused glyphs with fontforge
   - script/syntax to prune or ignore all dev-specific files for uploading
     - node_modules, README.md, package.json, LICENSE, .gitignore, .git
   - just to have it/to test performance gains, you can run the javascript and css through a minimizer
 
+## productionizing:
+
+### things to change
+
+\[mainly just have to search for XXX throughout the project\]
+
+- humans.txt: update or delete
+- index.html:
+  - update description meta tag
+  - update title tag
+- public/manifest.webmanifest
+  - update name, short_name, and start_url
+
+### fonts
+
+- [use system font stack if possible](https://github.com/system-fonts/modern-font-stacks#monospace-slab-serif)
+  - system font stack for pwas
+  - ```js
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    ```
+- otherwise, [web-font optimization guide](https://www.debugbear.com/blog/website-font-performance)
+
+### saas providers
+
+- analytics: https://umami.is/pricing
+  - free hobby tier
+  - gdpr compliant
+- cdn: https://bunny.net/pricing/cdn
+  - $1/month minimum
+  - gdpr compliant
+
 ## notes:
-
-### system font stack
-
-for pwa's/performance
-
-```js
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-```
 
 ### migrating from react
 
@@ -62,6 +72,7 @@ the main two differences between this and a react project are:
 - [buildless preact + routing](https://ricardoanderegg.com/posts/preact-without-build-step-including-routing/)
 - [setting up local apache server on mac](https://medium.com/@abhijithgopan11/setting-up-a-local-server-on-macos-with-apache-e2ede03f4a5)
 - [view transitions api](https://piccalil.li/blog/some-practical-examples-of-view-transitions-to-elevate-your-ui/)
+- [smoother view transitions api animations](https://jakearchibald.com/2024/view-transitions-handling-aspect-ratio-changes/)
 
 ### project structure
 

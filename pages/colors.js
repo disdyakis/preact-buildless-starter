@@ -1,6 +1,6 @@
 import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { useCallback, useContext } from 'preact/hooks'
+import { useContext } from 'preact/hooks'
 import { ThemeContext, themes } from '/theming/index.js'
 
 const wrapper = styled('div')`
@@ -47,7 +47,7 @@ function Colors() {
     <h1>Colors</h1>
     <h2>Themes</h2>
     ${Object.entries(themes)
-      .filter(([key, theme]) => key != 'default')
+      .filter(([key, _]) => key != 'default')
       .map(
         ([key, theme]) => html`
           <${h3} onClick=${() => changeTheme(theme)}>${key}<//>

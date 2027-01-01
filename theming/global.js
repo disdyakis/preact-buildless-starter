@@ -7,7 +7,7 @@ export const GlobalStyles = createGlobalStyles`
     background-color: ${({ theme }) => theme.background.primary};
     color: ${({ theme }) => theme.foreground.primary};
     color-scheme: ${({ theme }) => theme.colorScheme};
-    font-family: "Jost", sans-serif;
+    font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 700 700' width='700' height='700' opacity='1'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.05' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'%3E%3C/feTurbulence%3E%3CfeSpecularLighting surfaceScale='17' specularConstant='0.7' specularExponent='20' lighting-color='%234c1d8e' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='121'%3E%3C/feDistantLight%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'%3E%3C/feColorMatrix%3E%3C/filter%3E%3C/defs%3E%3Crect width='700' height='700' fill='transparent'%3E%3C/rect%3E%3Crect width='700' height='700' fill='%234c1d8e' filter='url(%23nnnoise-filter)'%3E%3C/rect%3E%3C/svg%3E");
   }
   body, body * {
@@ -71,11 +71,11 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
   button {
     touch-action: manipulation;
   }
-  button, input, input *, select, textarea {
-    font-family: "B612 Mono", monospace;
+  button, input, input *, select, textarea, form {
+    font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   }
   blockquote {
-    padding: 1rem;
+    padding: 0 1rem;
     margin: 1rem;
     border-left: 1px solid ${({ theme }) => theme.accent.secondary};
   }
@@ -211,6 +211,9 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
   thead {
     border-block-end: 2px solid ${({ theme }) => theme.background.tertiary};
     background: ${({ theme }) => theme.background.secondary};
+  }
+  thead th {
+    padding: 6px 12px 2px;
   }
   thead th:not(:first-child), td:not(:first-child) {
     text-align: end;

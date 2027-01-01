@@ -1,8 +1,6 @@
 import { styled } from 'goober'
 import { html } from 'htm/preact'
-import { StyleTransition } from 'preact-transitioning'
 import { useState } from 'preact/hooks'
-import { button } from '/components/native.js'
 
 const Box = styled('div')`
   background-color: ${({ theme }) => theme.background.secondary};
@@ -40,7 +38,7 @@ const p = styled('p')`
   padding: 0;
 `
 
-export function Card({ from, id, image, text, heading, onClick }) {
+export function Card({ from, image, text, heading, onClick }) {
   const [clicked, setClicked] = useState(false)
   const vtn = clicked || from
   return html`

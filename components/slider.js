@@ -1,7 +1,7 @@
 import { html } from 'htm/preact'
 import { input, label } from '/components/native.js'
 
-export function Slider({ caption, value, inputProps, ...props }) {
+export function Slider({ caption, inputProps, ...props }) {
   return html`
     <${label} ...${props}>
       ${caption}
